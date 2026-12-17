@@ -13,18 +13,24 @@ Team: Sebastián Adame Torres, Diego Alejandro Arévalo Arias, Yeferson Arley Ge
 | `m` | Multiplication | **Karatsuba**, divide and conquer |
 | `/` | Division | Long division, returns the quotient and remainder |
 | `g` | GCD and Bézout coefficients | **Half-GCD** with 2×2 polynomial matrices |
-| `e` | Evaluation | Exact evaluation at a rational $x$, such as `3/4` |
+| `e` | Evaluation | Exact evaluation at a rational $`x`$, such as `3/4` |
 | `d` / `i` | Derivative and integral | Symbolic, with exact rational coefficients |
 
 All coefficients are exact fractions. They are reduced with binary GCD (Stein's algorithm), so the results never have floating-point error. Memory is managed by hand with dynamic allocation.
 
 ## Half-GCD in short
 
-The classical Euclidean algorithm takes $O(n^2)$ operations. Half-GCD recursively works on only the high-degree halves of the polynomials. It builds the product of the quotient matrices
-$\begin{pmatrix} 0 & 1 \\ 1 & -q_k \end{pmatrix}$
-and applies it to the full pair, so it skips many intermediate remainders. Together with fast multiplication it reaches subquadratic complexity. The final matrix gives $S(x)$ and $T(x)$ such that
+The classical Euclidean algorithm takes $`O(n^2)`$ operations. Half-GCD recursively works on only the high-degree halves of the polynomials. It builds the product of the quotient matrices
 
-$$\gcd(U, V) = S(x)\,U(x) + T(x)\,V(x).$$
+```math
+T_k = \begin{pmatrix} 0 & 1 \\ 1 & -q_k \end{pmatrix}
+```
+
+and applies it to the full pair, so it skips many intermediate remainders. Together with fast multiplication it reaches subquadratic complexity. The final matrix gives $`S(x)`$ and $`T(x)`$ such that
+
+```math
+\gcd(U, V) = S(x)\,U(x) + T(x)\,V(x).
+```
 
 ## Example
 
@@ -40,7 +46,7 @@ S(X) : 1
 T(X) : -x
 ```
 
-Check: $1\cdot(x^3-1) - x\,(x^2-1) = x - 1$. ✔️
+Check: $`1\cdot(x^3-1) - x\,(x^2-1) = x - 1`$. ✔️
 
 ## Build and run
 
